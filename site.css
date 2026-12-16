@@ -1,7 +1,7 @@
 /* Estivemus, modo site. Um só style guide: caderno de capa azul (papel, azul-marinho, framboesa). Sem fontes nem scripts de terceiros. */
 :root{
-  --paper:#FBFAF6;--cream:#FFFFFF;--ink:#1D2B53;--ink2:#5B6684;--brick:#C2185B;--brick-d:#A8134D;
-  --sand:#B9C0D4;--mustard:#E3EAF8;--line:#DCE4F2;--rule:#DCE4F2;
+  --paper:#0E1630;--cream:#17224A;--ink:#EEF0F8;--ink2:#A4AFD0;--brick:#C2185B;--brick-d:#F277AB;
+  --sand:#44527F;--mustard:#222E5C;--line:#2B3866;--rule:rgba(255,255,255,.08);
   --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;
@@ -9,7 +9,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;
-  background-image:repeating-linear-gradient(transparent 0 23px,var(--line) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,var(--line) 23px 24px)}
+  background-image:repeating-linear-gradient(transparent 0 23px,rgba(255,255,255,.04) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(255,255,255,.04) 23px 24px)}
 a{color:var(--brick-d);text-underline-offset:3px}
 a:hover{color:var(--brick)}
 :focus-visible{outline:3px solid var(--brick);outline-offset:3px;border-radius:2px}
@@ -131,3 +131,22 @@ body{overflow-x:hidden}
 .hero .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin:6px 0 0}
 .hero .cta .down{margin:0}
 .hero h1 em{font-style:italic}
+
+/* tema escuro */
+.brand b{color:#F277AB}
+.photo{background:#F3EFE4}.photo figcaption{color:#1D2B53}
+.ficha{background:#17224A}
+.carimbo{background:#0E1630}
+.ficha dd{border-bottom-color:#8D99BE}
+.mini{background:#F3EFE4}
+.caderneta{background-color:#121C3E;border-color:#2B3866}
+.caderneta:before{background:radial-gradient(circle,#0E1630 0 7px,#44527F 7px 9px,transparent 9px) 0 0/24px 64px repeat-y}
+.bilhete{background:linear-gradient(180deg,#1B2858,#121C3E);border:1px solid #2B3866;color:var(--ink)}
+.bilhete .txtlink{color:#F7B3D0}
+.regras li:before{background:#17224A;border-color:#8D99BE}
+.draft{background:#FFF1C9;color:#3A2E00;border-color:#E2C75F}
+footer.foot{border-top:1px solid #2B3866}
+.skip{background:#C2185B;color:#fff}
+.hero .down{border-bottom-color:#F277AB}
+.hero h1 em,.entrada h3 span{color:#F277AB}
+.carimbo{border-color:#C2185B;color:#C2185B;background:#F3EFE4}

@@ -35,6 +35,7 @@ Segurança no Supabase aplicada; landing redesenhada; "Criar conta" movido para 
 ## Sessão 2026-12-16 (noite): novo visual "Caderno de capa azul"
 - Objetivo: Estivemus (app + site) para reencontrar colegas de creche/escola/universidade.
 - Feito: paleta azul-marinho #1D2B53 / papel #FBFAF6 / framboesa #C2185B (sem laranja); fundo de caderno quadriculado; novo logótipo (selo com 5 pessoas) e ícones da app (selo completo); favicon só com a marca; abas Feed, Turmas, Procurar, Ligações, Perfil (barra em baixo no telemóvel, lateral no PC); cartão do feed estilo Yubo (nome+idade+instituição em comum sobre a foto, extras em baixo); três ações: Lembro-me (direita), Não me diz nada (esquerda), Estive lá também (cima, guarda em S.my.same); ano de nascimento e hobbies opcionais no perfil + interruptor "Mostrar a minha idade"; landing/privacidade/termos/install.css restilizados; CSP do index.html inalterado (hash igual).
+- Tema escuro (fundo #0E1630, cartões #17224A) na app e no site; foto de perfil obrigatória; foto da época recomendada; termos e privacidade atualizados (16 dez 2026).
 - Decisão: sem sino no cabeçalho; os alertas estão na aba Ligações com badge.
 - Não resultou: rsvg-convert não desenha texto em círculo (usou-se Chrome headless).
 - Por fazer (manual): definições Auth do Supabase (confirmação de email, CAPTCHA, Site URL, passwords), placeholders legais em privacidade/termos, verificar marca "Estivemus", reativar projeto Supabase em pausa, testar em telemóvel real (teclado, modo escuro).

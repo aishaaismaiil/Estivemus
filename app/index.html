@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#1D2B53">
+<meta name="theme-color" content="#0A1126">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -221,6 +221,35 @@ nav#nav button.on:before{content:"";position:absolute;top:-7px;left:24%;right:24
   nav#nav button.on{background:#fff;box-shadow:inset 3px 0 0 var(--brand)}
   nav#nav button.on:before{display:none}
 }
+
+/* ---- tema escuro sofisticado ---- */
+:root{--bg:#0E1630;--card:#17224A;--ink:#EEF0F8;--mut:#9EA9CB;--line:#2B3866;--soft:#222E5C;--tealsoft:#222E5C;--teal:#2E3F7A;--sh:0 2px 12px rgba(0,0,0,.35)}
+html,body{background:#080E20;color:var(--ink)}
+#shell{background-color:var(--bg);background-image:linear-gradient(90deg,transparent 41px,rgba(240,106,160,.30) 41px 42px,transparent 42px),repeating-linear-gradient(transparent 0 23px,rgba(255,255,255,.045) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(255,255,255,.045) 23px 24px)}
+#top{background:#0A1126;border-bottom:1px solid #1E2A55}
+nav#nav{background:#0A1126;border-top:1px solid #1E2A55}
+nav#nav button{color:#8D99BE}nav#nav button.on{color:#fff}
+nav#nav button.on:before{background:#F06AA0}
+input[type=text],input[type=date],input[type=email],input[type=password],select,textarea,.au-card input[type=text],.au-card input[type=email],.au-card input[type=password]{background:#0F1938;color:var(--ink);border-color:var(--line)}
+::placeholder{color:#7783A8}
+.icon-btn,.chip,.opt,.sug,.round{background:var(--card);color:var(--ink)}
+.chip.on{background:#C2185B;border-color:#C2185B;color:#fff}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn.danger{background:transparent;color:#FF9B93;border-color:#6B2B3A}
+.tabs button.on,.au-seg button.on{background:var(--card);color:#fff}
+.pill{background:var(--soft);color:var(--ink)}.pill.teal{background:var(--soft);color:#F7B3D0}
+.round.s{border-color:#8D99BE;color:#EEF0F8}.round.n{border-color:#44527F;color:#B8C1DE}
+.act{color:#9EA9CB}.act.yes{color:#F277AB}
+.dcard{background:var(--card);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.dcard.back{border-color:#2B3866}
+.dinfo .lab{color:#8D99BE}.dinfo .o em{color:#8D99BE}
+.hob span{background:var(--soft);color:var(--ink)}
+.card{background:var(--card);border-color:var(--line)}
+.brand b{color:#F277AB}
+.sw:after{background:#fff}
+.stamp{background:rgba(14,22,48,.9)}.stamp.y{color:#F277AB;border-color:#F277AB}.stamp.n{color:#C3CBE6;border-color:#C3CBE6}.stamp.s{color:#fff;border-color:#fff}
+a{color:#F277AB}
+@media(min-width:900px){html,body{background:#080E20}#shell{background-color:var(--bg)}nav#nav{background:#0A1126;border-right:1px solid #1E2A55}nav#nav button.on{background:#17224A;box-shadow:inset 3px 0 0 #F06AA0}#top{background:#0A1126}}
 </style>
 </head>
 <body>
@@ -388,7 +417,7 @@ const DICT={"Feed":["Feed","Feed"],"Ligações":["Connections","Conexiones"],"N�
 "Turma (opcional)":["Class (optional)","Clase (opcional)"],"Ex.: D, ou turma das Florinhas":["E.g. D, or the Florinhas class","Ej.: D, o la clase de las Florinhas"],
 "Mais informação (opcional)":["More information (optional)","Más información (opcional)"],"Ex.: professora Ana, sala 12":["E.g. teacher Ana, room 12","Ej.: profesora Ana, aula 12"],
 "Foto da época (opcional)":["Photo from back then (optional)","Foto de la época (opcional)"],"Ano da foto":["Year of the photo","Año de la foto"],
-"Uma foto de turma ou do recreio ajuda os colegas a reconhecer-te. Só quem esteve aqui nesses anos a vê.":["A class or playground photo helps classmates recognise you. Only people who were here in those years can see it.","Una foto de clase o del recreo ayuda a tus compañeros a reconocerte. Solo la ve quien estuvo aquí esos años."],
+"Recomendamos uma foto de turma ou da tua cara na altura: é o que mais ajuda os colegas a reconhecer-te. Só quem esteve aqui nesses anos a vê.":["A class or playground photo helps classmates recognise you. Only people who were here in those years can see it.","Una foto de clase o del recreo ayuda a tus compañeros a reconocerte. Solo la ve quien estuvo aquí esos años."],
 "Guardar":["Save","Guardar"],"Instituição escolhida.":["Institution selected.","Institución elegida."],
 "Nenhuma escolhida: será criada como nova instituição.":["None selected: it will be created as a new institution.","Ninguna elegida: se creará como nueva institución."],
 "Sou eu":["It's me","Soy yo"],"Quem é?":["Who is it?","¿Quién es?"],"precisa de aprovar":["needs to approve","debe aprobar"],
@@ -705,7 +734,7 @@ function editProfile(){const p=meP();const mi=S.meInfo||{};
   D=p?JSON.parse(JSON.stringify(p)):{name:mi.name||"",schoolName:"",about:"",contact:"",photo:"",history:[],privacy:{showSurname:false,hidden:false,tags:true},adult:false};
   D.history=D.history||[];D.terms=!!p;D.adult=!!p;drawProfileSheet()}
 function drawProfileSheet(){openSheet("sheet",`${head(meP()?"Editar perfil":"Criar perfil","sheet")}
-  <div class="row" style="margin:8px 0"><div id="pav">${avatar({name:D.name,photo:D.photo},"me","lg")}</div><div class="grow"><label class="btn ghost sm" style="cursor:pointer">${ic("camera",16)} ${D.photo?"Mudar foto":"Adicionar foto"}<input type="file" accept="image/*" id="pf" hidden></label><p class="small">Uma foto atual ajuda os colegas a reconhecer-te. Podes juntar uma foto antiga mais tarde.</p></div></div>
+  <div class="row" style="margin:8px 0"><div id="pav">${avatar({name:D.name,photo:D.photo},"me","lg")}</div><div class="grow"><label class="btn ghost sm" style="cursor:pointer">${ic("camera",16)} ${D.photo?"Mudar foto":"Adicionar foto (obrigatória)"}<input type="file" accept="image/*" id="pf" hidden></label><p class="small">Foto de perfil obrigatória: é com ela que os colegas te reconhecem. Tem de ser uma foto tua. A foto de turma ou da tua cara na altura é recomendada em cada instituição.</p></div></div>
   <label class="l" for="pn">Nome completo</label><input type="text" id="pn" value="${esc(D.name)}" autocomplete="name">
   <label class="l" for="ps">Nome que tinhas na escola, se for diferente (opcional)</label><input type="text" id="ps" value="${esc(D.schoolName)}" placeholder="Ex.: apelido de solteira">
   <label class="l" for="pb">Ano de nascimento (opcional)</label><input type="text" inputmode="numeric" maxlength="4" id="pb" value="${esc(D.birthYear||"")}" placeholder="Ex.: 1988"><p class="small">Só mostramos a idade se indicares o ano. Podes desligar em Perfil > Privacidade.</p>
@@ -717,7 +746,7 @@ function drawProfileSheet(){openSheet("sheet",`${head(meP()?"Editar perfil":"Cri
   ${meP()?"":`<label class="row" style="margin-top:18px;align-items:flex-start"><input type="checkbox" id="p18" ${D.adult?"checked":""}><span>Tenho 18 anos ou mais</span></label><label class="row" style="margin-top:8px;align-items:flex-start"><input type="checkbox" id="pt" ${D.terms?"checked":""}><span>Aceito que o meu nome, foto e percurso escolar sejam vistos por quem estiver nas minhas turmas</span></label>`}
   <button class="btn full" data-act="saveprofile">Guardar perfil</button>`);
   const f=$("#pf");if(f)f.onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const r=await readImage(file,256,.82);D.photo=r.dataUrl;$("#pav").innerHTML=avatar({name:D.name,photo:D.photo},"me","lg")}catch(_){toast("Não consegui ler essa imagem.")}}}
-function histHTML(){return D.history.length?D.history.map((e,i)=>`<div class="card flat row"><div class="grow"><h3>${esc(instName(e.instId))}</h3><div class="mut">${fmtYears(e)}${levelsText(e)?" · "+esc(levelsText(e)):""}${e.cls?" · turma "+esc(e.cls):""}</div>${e.imgData||eraPhoto(e)?`<span class="pill teal">${ic("image",14)} com foto da época</span>`:`<span class="pill">sem foto da época</span>`}</div><button class="icon-btn" data-act="editentry" data-i="${i}" aria-label="Editar">${ic("edit",18)}</button><button class="icon-btn" data-act="delentry" data-i="${i}" aria-label="Remover">${ic("trash",18)}</button></div>`).join(""):'<p class="mut">Adiciona pelo menos uma instituição.</p>'}
+function histHTML(){return D.history.length?D.history.map((e,i)=>`<div class="card flat row"><div class="grow"><h3>${esc(instName(e.instId))}</h3><div class="mut">${fmtYears(e)}${levelsText(e)?" · "+esc(levelsText(e)):""}${e.cls?" · turma "+esc(e.cls):""}</div>${e.imgData||eraPhoto(e)?`<span class="pill teal">${ic("image",14)} com foto da época</span>`:`<span class="pill">sem foto da época (recomendado)</span>`}</div><button class="icon-btn" data-act="editentry" data-i="${i}" aria-label="Editar">${ic("edit",18)}</button><button class="icon-btn" data-act="delentry" data-i="${i}" aria-label="Remover">${ic("trash",18)}</button></div>`).join(""):'<p class="mut">Adiciona pelo menos uma instituição.</p>'}
 function syncProfile(){const g=i=>{const e=$("#"+i);return e?e.value.trim():null};const n=g("pn");if(n!==null)D.name=n;const s=g("ps");if(s!==null)D.schoolName=s;const a=g("pa");if(a!==null)D.about=a;const c=g("pc");if(c!==null)D.contact=c;const b=g("pb");if(b!==null)D.birthYear=b.replace(/\D/g,"").slice(0,4);const hh=g("ph");if(hh!==null)D.hobbies=hh.split(",").map(x=>x.trim().slice(0,24)).filter(Boolean).slice(0,5);const x=$("#p18");if(x)D.adult=x.checked;const t=$("#pt");if(t)D.terms=t.checked}
 
 let E=null,EI=-1;
@@ -733,8 +762,8 @@ function drawEntry(){openSheet("sheet2",`${head(EI>=0?"Editar instituição":"On
   <label class="row" style="margin-top:10px"><input type="checkbox" id="en" ${E.now?"checked":""}><span>Ainda lá estou</span></label>
   <label class="l" for="ek">Turma (opcional)</label><input type="text" id="ek" value="${esc(E.cls)}" placeholder="Ex.: D, ou turma das Florinhas">
   <label class="l" for="eo">Mais informação (opcional)</label><input type="text" id="eo" value="${esc(E.note)}" placeholder="Ex.: professora Ana, sala 12">
-  <label class="l">Foto da época (opcional)</label><div id="eph">${E.photoUrl?`<img src="${esc(E.photoUrl)}" style="width:100%;border-radius:14px;margin-bottom:8px" alt="">`:""}</div><label class="btn ghost sm" style="cursor:pointer">${ic("camera",16)} ${E.photoUrl?"Mudar foto":"Juntar foto"}<input type="file" accept="image/*" id="epf" hidden></label>
-  <label class="l" for="epy">Ano da foto</label><select id="epy">${yearOpts(E.photoYear||E.from)}</select><p class="small">Uma foto de turma ou do recreio ajuda os colegas a reconhecer-te. Só quem esteve aqui nesses anos a vê.</p>
+  <label class="l">Foto da época (recomendado)</label><div id="eph">${E.photoUrl?`<img src="${esc(E.photoUrl)}" style="width:100%;border-radius:14px;margin-bottom:8px" alt="">`:""}</div><label class="btn ghost sm" style="cursor:pointer">${ic("camera",16)} ${E.photoUrl?"Mudar foto":"Juntar foto"}<input type="file" accept="image/*" id="epf" hidden></label>
+  <label class="l" for="epy">Ano da foto</label><select id="epy">${yearOpts(E.photoYear||E.from)}</select><p class="small">Recomendamos uma foto de turma ou da tua cara na altura: é o que mais ajuda os colegas a reconhecer-te. Só quem esteve aqui nesses anos a vê.</p>
   <div id="eerr"></div><button class="btn full" data-act="saveentry">Guardar</button>`);
   const inp=$("#ei");inp.oninput=()=>{E.instName=inp.value.trim();E.instId="";suggest();$("#ec").hidden=!E.instName||false};
   $("#en").onchange=e=>{E.now=e.target.checked;$("#et").disabled=E.now};
@@ -837,6 +866,7 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-act
     const bad=m=>toast(m);
     if(D.birthYear&&(+D.birthYear>THIS_YEAR-18||+D.birthYear<1900))return bad("Confirma o ano de nascimento (só maiores de 18 anos).");
     if(D.name.length<2)return bad("Escreve o teu nome.");
+    if(!D.photo)return bad("Adiciona uma foto tua. É obrigatória para os colegas te reconhecerem.");
     if(!meP()&&(!D.adult||!D.terms))return bad("Confirma que tens 18 anos ou mais e aceita as condições.");
     if(!D.history.length)return bad("Adiciona pelo menos uma instituição.");
     for(const e of D.history){if(e.imgData&&e.imgData.length>240000)return bad("Uma das fotos da época é demasiado grande. Escolhe outra mais pequena.")}
