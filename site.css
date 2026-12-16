@@ -1,7 +1,7 @@
-/* Estivemus, modo site. Um só style guide: papel, castanho, tijolo, mostarda. Sem fontes nem scripts de terceiros. */
+/* Estivemus, modo site. Um só style guide: caderno de capa azul (papel, azul-marinho, framboesa). Sem fontes nem scripts de terceiros. */
 :root{
-  --paper:#F3E9D7;--cream:#FBF6EA;--ink:#3B2A20;--ink2:#6B5546;--brick:#B5472B;--brick-d:#8A3520;
-  --sand:#CFA77B;--mustard:#D9A441;--line:#DCCDB3;--rule:#D8C7A6;
+  --paper:#FBFAF6;--cream:#FFFFFF;--ink:#1D2B53;--ink2:#5B6684;--brick:#C2185B;--brick-d:#A8134D;
+  --sand:#B9C0D4;--mustard:#E3EAF8;--line:#DCE4F2;--rule:#DCE4F2;
   --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;
@@ -9,11 +9,11 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;
-  background-image:radial-gradient(rgba(59,42,32,.05) 1px,transparent 1px);background-size:7px 7px}
+  background-image:repeating-linear-gradient(transparent 0 23px,var(--line) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,var(--line) 23px 24px)}
 a{color:var(--brick-d);text-underline-offset:3px}
 a:hover{color:var(--brick)}
 :focus-visible{outline:3px solid var(--brick);outline-offset:3px;border-radius:2px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--cream);padding:10px 14px;z-index:10}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(#fff);padding:10px 14px;z-index:10}
 .skip:focus{left:8px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
 
@@ -27,9 +27,9 @@ a:hover{color:var(--brick)}
 .nav .entrar{font-weight:700;text-decoration:underline;text-underline-offset:5px}
 @media(max-width:640px){.nav a.opt{display:none}}
 
-/* botão (só um por página, no fim) */
-.btn{display:inline-block;background:var(--brick);color:var(--cream);text-decoration:none;font-weight:700;font-size:18px;padding:15px 30px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
-.btn:hover{color:var(--cream);transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+/* botão principal: um no início, um no fim */
+.btn{display:inline-block;background:var(--brick);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:15px 30px;border:0;border-radius:12px;transition:background .15s}
+.btn:hover{color:#fff;background:#A8134D}
 .txtlink{font-weight:700;color:var(--ink);text-underline-offset:5px}
 
 /* hero: título + foto + ficha sobrepostas */
@@ -39,11 +39,11 @@ a:hover{color:var(--brick)}
 .hero p.lead{font-size:1.2rem;max-width:30em;color:var(--ink2);margin:0 0 20px}
 .hero .down{font-family:var(--serif);font-style:italic;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--brick)}
 .stack{position:relative;min-height:530px}
-.photo{position:absolute;left:0;top:0;width:88%;background:var(--cream);padding:12px 12px 46px;border:1px solid var(--line);box-shadow:0 12px 26px rgba(59,42,32,.2);transform:rotate(-3deg)}
+.photo{position:absolute;left:0;top:0;width:88%;background:var(--cream);padding:12px 12px 46px;border:1px solid var(--line);box-shadow:0 12px 26px rgba(29,43,83,.2);transform:rotate(-3deg)}
 .photo img{display:block;width:100%;height:auto;filter:none}
-.photo:before{content:"";position:absolute;width:70px;height:22px;background:rgba(217,164,65,.6);top:-10px;left:50%;margin-left:-35px;transform:rotate(3deg)}
+.photo:before{content:"";position:absolute;width:70px;height:22px;background:rgba(185,192,212,.75);top:-10px;left:50%;margin-left:-35px;transform:rotate(3deg)}
 .photo figcaption{position:absolute;left:16px;bottom:11px;font-family:var(--serif);font-style:italic;font-size:17px}
-.ficha{position:absolute;right:0;bottom:0;width:60%;min-width:250px;background:var(--cream);border:1px solid var(--ink);padding:16px 18px 18px;transform:rotate(2deg);box-shadow:5px 5px 0 var(--ink)}
+.ficha{position:absolute;right:0;bottom:0;width:60%;min-width:250px;background:var(--cream);border:1px solid var(--line);padding:16px 18px 18px;transform:rotate(2deg);box-shadow:0 8px 20px rgba(29,43,83,.2)}
 .ficha h2{padding-right:92px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px;font-family:var(--sans);font-weight:700;color:var(--ink)}
 .ficha dl{margin:0}
 .ficha dt{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--ink2);margin-top:10px}
@@ -57,7 +57,7 @@ a:hover{color:var(--brick)}
   border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:40px 0 48px}
 .caderneta:before{content:"";position:absolute;left:14px;top:20px;bottom:20px;width:24px;background:radial-gradient(circle,var(--paper) 0 7px,#CDB892 7px 9px,transparent 9px) 0 0/24px 64px repeat-y}
 .caderneta .wrap{padding-left:96px;max-width:900px;position:relative}
-.caderneta .wrap:before{content:"";position:absolute;left:84px;top:-40px;bottom:-48px;width:2px;background:rgba(181,71,43,.6)}
+.caderneta .wrap:before{content:"";position:absolute;left:84px;top:-40px;bottom:-48px;width:2px;background:rgba(194,24,91,.6)}
 .caderneta h2{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.5rem);line-height:32px;margin:0 0 32px;letter-spacing:-.02em;padding-top:0}
 .caderneta p,.caderneta li{line-height:32px;margin:0}
 .entrada{position:relative;margin:0 0 32px}
@@ -71,12 +71,12 @@ a:hover{color:var(--brick)}
 .mural h2{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
 .mural p{color:var(--ink2);max-width:28em}
 .parede{position:relative;min-height:340px}
-.mini{position:absolute;background:var(--cream);padding:8px 8px 8px;border:1px solid var(--line);box-shadow:0 8px 18px rgba(59,42,32,.18)}
+.mini{position:absolute;background:var(--cream);padding:8px 8px 8px;border:1px solid var(--line);box-shadow:0 8px 18px rgba(29,43,83,.18)}
 .mini svg{display:block;width:100%;height:auto}
 .mini.a{width:58%;left:0;top:10px;transform:rotate(-4deg)}
 .mini.b{width:44%;right:0;top:0;transform:rotate(5deg)}
 .mini.c{width:50%;right:8%;bottom:0;transform:rotate(-2deg)}
-.etq{position:absolute;background:var(--mustard);border:2px solid var(--ink);font-weight:800;font-size:13px;padding:2px 8px;z-index:2}
+.etq{position:absolute;background:var(--brick);color:#fff;border-radius:99px;font-weight:800;font-size:13px;padding:3px 10px;z-index:2}
 .etq.e1{left:30%;top:46%;transform:rotate(-6deg)}
 .etq.e2{right:6%;top:36%;transform:rotate(4deg)}
 .etq.e3{right:26%;bottom:20px;transform:rotate(-3deg)}
@@ -95,15 +95,13 @@ a:hover{color:var(--brick)}
 .perg dd{margin:4px 0 0;color:var(--ink2);padding-bottom:20px;border-bottom:1.5px dotted var(--sand)}
 @media(max-width:860px){.duas{grid-template-columns:1fr;gap:24px;padding-top:56px}}
 
-/* bilhete final: o único botão da página */
-.bilhete{position:relative;max-width:760px;margin:70px auto 90px;background:var(--mustard);border:2px solid var(--ink);padding:44px 40px 40px;text-align:center;box-shadow:8px 8px 0 var(--ink)}
-.bilhete:before,.bilhete:after{content:"";position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;background:var(--paper);border:2px solid var(--ink);border-radius:50%}
-.bilhete:before{left:-15px}.bilhete:after{right:-15px}
+/* fecho: capa azul com o botão principal */
+.bilhete{position:relative;max-width:760px;margin:70px auto 90px;background:var(--ink);color:#fff;border-radius:14px;padding:44px 40px 40px;text-align:center;box-shadow:0 10px 26px rgba(29,43,83,.25)}
 .bilhete .peq{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;margin:0 0 10px}
 .bilhete h2{font-family:var(--serif);font-size:clamp(1.8rem,4.4vw,2.7rem);line-height:1.08;margin:0 0 12px;letter-spacing:-.02em}
 .bilhete p{margin:0 0 26px}
-.bilhete .btn{background:var(--ink);color:var(--cream);box-shadow:5px 5px 0 var(--brick)}
-.bilhete .btn:hover{box-shadow:2px 2px 0 var(--brick)}
+.bilhete .btn{background:var(--brick);color:#fff}
+.bilhete .txtlink{color:#fff}
 .bilhete .ja{display:block;margin-top:20px}
 @media(max-width:640px){.bilhete{margin:50px 14px 70px;padding:36px 22px}}
 
@@ -129,3 +127,7 @@ footer.foot a{color:var(--ink2)}
 @media print{body{background:#fff}.top,.skip,footer.foot{display:none}.draft{border:1px solid #000}}
 
 body{overflow-x:hidden}
+
+.hero .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin:6px 0 0}
+.hero .cta .down{margin:0}
+.hero h1 em{font-style:italic}

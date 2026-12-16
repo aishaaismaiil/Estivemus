@@ -1,9 +1,10 @@
 # Logo Estivemus
 
-Foto de turma antiga com cantos de álbum; o rosto do meio, a tijolo, é o «Era eu!».
+Selo redondo azul-marinho com o nome à volta ("Estivemus ◆ onde estão os teus colegas?") e, ao centro, uma turma de cinco figuras; a do meio, em framboesa, és tu.
 
-- `estivemus-logo.svg`: logo com o nome
-- `estivemus-icon.svg`: ícone da app
-- `estivemus-favicon.svg`: versão simples para tamanhos pequenos
+- `estivemus-logo.svg`: selo completo
+- `estivemus-icon.svg`: ícone da app (selo sobre fundo azul)
+- `estivemus-favicon.svg`: só o centro, para tamanhos pequenos (o texto à volta não se lê abaixo de ~60 px)
 
-Cores: tijolo `#B5472B`, castanho `#3B2A20`, creme `#F3E9D7`, areia `#CFA77B`, mostarda `#D9A441`. Letra: Fraunces 700 (Google Fonts).
+Cores: azul-marinho `#1D2B53`, papel `#FBFAF6`, framboesa `#C2185B`, rosa `#E86AA0`, linhas `#DCE4F2`. Letra do selo: Georgia 700 (ou serifa do sistema).
+Os PNG de `app/icons/` foram gerados a partir de `estivemus-icon.svg`.
